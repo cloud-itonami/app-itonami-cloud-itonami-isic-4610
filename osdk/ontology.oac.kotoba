@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4610
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.commissionbrokerageisic4610.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4610")
+  (:iri-base "https://itonami.cloud/ns/commission-brokerage-isic-4610#")
+
+  (class :commission-brokerage-isic-4610/MandateRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:commission-brokerage-isic-4610/DomainGovernedArtifact])
+    (:primary-key :commission-brokerage-isic-4610/entityId)
+    (:required [:commission-brokerage-isic-4610/entityId :commission-brokerage-isic-4610/mandateReference :commission-brokerage-isic-4610/principalName :commission-brokerage-isic-4610/goodsDescription :commission-brokerage-isic-4610/mandateValue :commission-brokerage-isic-4610/isOnFile :commission-brokerage-isic-4610/filedAt])
+    (:invariant "DealConfirmation.isConfirmed == true => MandateRecord.isOnFile == true")
+    (:meaning "Enforces that a deal cannot be confirmed unless the underlying mandate is on file and active."))
+
+  (class :commission-brokerage-isic-4610/PrincipalDiligence
+    (:extends [:kotoba/Resource])
+    (:implements [:commission-brokerage-isic-4610/DomainGovernedArtifact])
+    (:primary-key :commission-brokerage-isic-4610/entityId)
+    (:required [:commission-brokerage-isic-4610/entityId :commission-brokerage-isic-4610/jurisdictionCode :commission-brokerage-isic-4610/identityVerified :commission-brokerage-isic-4610/dualAgencyDisclosed :commission-brokerage-isic-4610/sanctionsCleared :commission-brokerage-isic-4610/riskScore :commission-brokerage-isic-4610/verifiedAt])
+    (:invariant "DealConfirmation.isConfirmed == true => PrincipalDiligence.sanctionsCleared == true")
+    (:meaning "Blocks deal confirmation if sanctions screening has not been cleared for the relevant jurisdiction."))
+
+  (class :commission-brokerage-isic-4610/DealConfirmation
+    (:extends [:kotoba/Resource])
+    (:implements [:commission-brokerage-isic-4610/DomainGovernedArtifact])
+    (:primary-key :commission-brokerage-isic-4610/entityId)
+    (:required [:commission-brokerage-isic-4610/entityId :commission-brokerage-isic-4610/dealReference :commission-brokerage-isic-4610/sellerPrincipalId :commission-brokerage-isic-4610/buyerPrincipalId :commission-brokerage-isic-4610/dealValue :commission-brokerage-isic-4610/isConfirmed :commission-brokerage-isic-4610/confirmedAt])
+    (:invariant "DealConfirmation.isConfirmed == true => PrincipalDiligence.dualAgencyDisclosed == true")
+    (:meaning "Requires dual-agency disclosure to be completed before any deal proceeds to confirmation."))
+
+  (class :commission-brokerage-isic-4610/CommissionInvoice
+    (:extends [:kotoba/Resource])
+    (:implements [:commission-brokerage-isic-4610/DomainGovernedArtifact])
+    (:primary-key :commission-brokerage-isic-4610/entityId)
+    (:required [:commission-brokerage-isic-4610/entityId :commission-brokerage-isic-4610/invoiceNumber :commission-brokerage-isic-4610/commissionRate :commission-brokerage-isic-4610/commissionAmount :commission-brokerage-isic-4610/isSettled :commission-brokerage-isic-4610/settledAt :commission-brokerage-isic-4610/dueDate])
+    (:invariant "CommissionInvoice.isSettled == true => DealConfirmation.isConfirmed == true")
+    (:meaning "Ensures commission invoices are only issued after deal confirmation and settled in sequence."))
+
+  (class :commission-brokerage-isic-4610/BrokeragePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:commission-brokerage-isic-4610/DomainGovernedArtifact])
+    (:primary-key :commission-brokerage-isic-4610/entityId)
+    (:required [:commission-brokerage-isic-4610/entityId :commission-brokerage-isic-4610/phaseName :commission-brokerage-isic-4610/phaseOrder :commission-brokerage-isic-4610/isActive :commission-brokerage-isic-4610/enteredAt :commission-brokerage-isic-4610/exitedAt])
+    (:invariant "BrokeragePhase.isActive == true => BrokeragePhase.phaseOrder > previousBrokeragePhase.phaseOrder")
+    (:meaning "Guarantees that brokerage phases progress monotonically and never regress to a prior phase."))
+
+  (class :commission-brokerage-isic-4610/GovernanceLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:commission-brokerage-isic-4610/DomainGovernedArtifact])
+    (:primary-key :commission-brokerage-isic-4610/entityId)
+    (:required [:commission-brokerage-isic-4610/entityId :commission-brokerage-isic-4610/eventCode :commission-brokerage-isic-4610/governorRuling :commission-brokerage-isic-4610/isCompliant :commission-brokerage-isic-4610/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit ledger recording governance decisions, governor rulings, and compliance events for the brokerage operation."))
+
+  (relation :commission-brokerage-isic-4610/mandateDiligence
+    (:from :commission-brokerage-isic-4610/MandateRecord)
+    (:to :commission-brokerage-isic-4610/PrincipalDiligence)
+    (:foreign-key :commission-brokerage-isic-4610/entityId))
+
+  (relation :commission-brokerage-isic-4610/diligenceDeal
+    (:from :commission-brokerage-isic-4610/PrincipalDiligence)
+    (:to :commission-brokerage-isic-4610/DealConfirmation)
+    (:foreign-key :commission-brokerage-isic-4610/entityId))
+
+  (relation :commission-brokerage-isic-4610/dealInvoice
+    (:from :commission-brokerage-isic-4610/DealConfirmation)
+    (:to :commission-brokerage-isic-4610/CommissionInvoice)
+    (:foreign-key :commission-brokerage-isic-4610/entityId))
+
+  (relation :commission-brokerage-isic-4610/phaseLedger
+    (:from :commission-brokerage-isic-4610/BrokeragePhase)
+    (:to :commission-brokerage-isic-4610/GovernanceLedger)
+    (:foreign-key :commission-brokerage-isic-4610/entityId))
+
+  (relation :commission-brokerage-isic-4610/mandatePhase
+    (:from :commission-brokerage-isic-4610/MandateRecord)
+    (:to :commission-brokerage-isic-4610/BrokeragePhase)
+    (:foreign-key :commission-brokerage-isic-4610/entityId))
+
+  (action :commission-brokerage-isic-4610/file-mandate
+    (:target :commission-brokerage-isic-4610/MandateRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new mandate record when a principal authorizes a broker to arrange a trade on their behalf."))
+
+  (action :commission-brokerage-isic-4610/run-diligence
+    (:target :commission-brokerage-isic-4610/PrincipalDiligence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates per-jurisdiction regulatory verification including identity, dual-agency disclosure, and sanctions screening."))
+
+  (action :commission-brokerage-isic-4610/confirm-deal
+    (:target :commission-brokerage-isic-4610/DealConfirmation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records confirmation of a trade arrangement between two principals brokered by the intermediary."))
+
+  (action :commission-brokerage-isic-4610/settle-invoice
+    (:target :commission-brokerage-isic-4610/CommissionInvoice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a commission invoice as settled and records the payment timestamp."))
+
+  (action :commission-brokerage-isic-4610/advance-phase
+    (:target :commission-brokerage-isic-4610/BrokeragePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the brokerage engagement to the next lifecycle phase and logs the transition."))
+
+  (action :commission-brokerage-isic-4610/log-governance-event
+    (:target :commission-brokerage-isic-4610/GovernanceLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the governance ledger recording a governor ruling or compliance event."))
+
+)
