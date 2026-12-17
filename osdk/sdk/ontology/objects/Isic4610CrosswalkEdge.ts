@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DealConfirmation } from './DealConfirmation.js';
+import type { Isic4610ConceptNode } from './Isic4610ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommissionInvoice {
+export namespace Isic4610CrosswalkEdge {
   export type PropertyKeys =
-    | 'commissionAmount'
-    | 'commissionRate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dueDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invoiceNumber'
-    | 'isSettled'
-    | 'settledAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dealConfirmation: $SingleLinkAccessor<DealConfirmation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4610ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissionRate'
+     *   display name: 'ConceptNodeId'
      */
-    readonly commissionRate: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,15 @@ export namespace CommissionInvoice {
     /**
      *   property status: active
      *
-     *   display name: 'DueDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dueDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace CommissionInvoice {
     /**
      *   property status: active
      *
-     *   display name: 'InvoiceNumber'
+     *   display name: 'MappingRelation'
      */
-    readonly invoiceNumber: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSettled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSettled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettledAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settledAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace CommissionInvoice {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommissionInvoice, CommissionInvoice.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4610CrosswalkEdge, Isic4610CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommissionInvoice.Props = keyof CommissionInvoice.Props,
-  > = $Osdk.Instance<CommissionInvoice, OPTIONS, K>;
+    K extends keyof Isic4610CrosswalkEdge.Props = keyof Isic4610CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4610CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommissionInvoice.Props = keyof CommissionInvoice.Props,
+    K extends keyof Isic4610CrosswalkEdge.Props = keyof Isic4610CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommissionInvoice extends $ObjectTypeDefinition {
+export interface Isic4610CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommissionInvoice';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4610CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommissionInvoice.ObjectSet;
-    props: CommissionInvoice.Props;
-    linksType: CommissionInvoice.Links;
-    strictProps: CommissionInvoice.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CommissionInvoice';
-    description: 'Settlement invoice for the commission fee owed by a principal to the broker upon deal completion.';
-    displayName: 'Commission Invoice';
+    objectSet: Isic4610CrosswalkEdge.ObjectSet;
+    props: Isic4610CrosswalkEdge.Props;
+    linksType: Isic4610CrosswalkEdge.Links;
+    strictProps: Isic4610CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4610CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4610 concepts to external registries.';
+    displayName: 'ISIC-4610 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface CommissionInvoice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dealConfirmation: $ObjectMetadata.Link<DealConfirmation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4610ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissionRate'
+       *   display name: 'ConceptNodeId'
        */
-      commissionRate: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,15 @@ export interface CommissionInvoice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DueDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface CommissionInvoice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvoiceNumber'
+       *   display name: 'MappingRelation'
        */
-      invoiceNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSettled'
+       *   display name: 'OntologyVerificationState'
        */
-      isSettled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettledAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface CommissionInvoice extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CommissionInvoice';
+    rid: 'ri.Isic4610CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommissionInvoice = {
+export const Isic4610CrosswalkEdge = {
   type: 'object',
-  apiName: 'CommissionInvoice',
+  apiName: 'Isic4610CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommissionInvoice',
+    rid: 'ri.Isic4610CrosswalkEdge',
   },
-} satisfies CommissionInvoice & { internalDoNotUseMetadata: { rid: string } } as CommissionInvoice;
+} satisfies Isic4610CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4610CrosswalkEdge;

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MandateRecord } from './MandateRecord.js';
-import type { DealConfirmation } from './DealConfirmation.js';
+import type { Isic4610SchemeEntry } from './Isic4610SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PrincipalDiligence {
+export namespace Isic4610Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dualAgencyDisclosed'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityVerified'
-    | 'jurisdictionCode'
-    | 'riskScore'
-    | 'sanctionsCleared'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly dealConfirmations: DealConfirmation.ObjectSet;
-    readonly mandateRecord: $SingleLinkAccessor<MandateRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4610SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace PrincipalDiligence {
     /**
      *   property status: active
      *
-     *   display name: 'DualAgencyDisclosed'
-     */
-    readonly dualAgencyDisclosed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,27 +70,39 @@ export namespace PrincipalDiligence {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly identityVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskScore: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SanctionsCleared'
+     *   display name: 'RootCid'
      */
-    readonly sanctionsCleared: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace PrincipalDiligence {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PrincipalDiligence, PrincipalDiligence.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4610Receipt, Isic4610Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrincipalDiligence.Props = keyof PrincipalDiligence.Props,
-  > = $Osdk.Instance<PrincipalDiligence, OPTIONS, K>;
+    K extends keyof Isic4610Receipt.Props = keyof Isic4610Receipt.Props,
+  > = $Osdk.Instance<Isic4610Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrincipalDiligence.Props = keyof PrincipalDiligence.Props,
+    K extends keyof Isic4610Receipt.Props = keyof Isic4610Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PrincipalDiligence extends $ObjectTypeDefinition {
+export interface Isic4610Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PrincipalDiligence';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4610Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PrincipalDiligence.ObjectSet;
-    props: PrincipalDiligence.Props;
-    linksType: PrincipalDiligence.Links;
-    strictProps: PrincipalDiligence.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PrincipalDiligence';
-    description: 'Per-jurisdiction regulatory verification record covering principal identity, dual-agency disclosure, and sanctions screening for a commission broker.';
-    displayName: 'Principal Diligence';
+    objectSet: Isic4610Receipt.ObjectSet;
+    props: Isic4610Receipt.Props;
+    linksType: Isic4610Receipt.Links;
+    strictProps: Isic4610Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4610Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4610.';
+    displayName: 'ISIC-4610 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface PrincipalDiligence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dealConfirmations: $ObjectMetadata.Link<DealConfirmation, true>;
-      mandateRecord: $ObjectMetadata.Link<MandateRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4610SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface PrincipalDiligence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DualAgencyDisclosed'
-       */
-      dualAgencyDisclosed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +205,39 @@ export interface PrincipalDiligence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      identityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'ReceiptId'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SanctionsCleared'
+       *   display name: 'RootCid'
        */
-      sanctionsCleared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface PrincipalDiligence extends $ObjectTypeDefinition {
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PrincipalDiligence';
+    rid: 'ri.Isic4610Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PrincipalDiligence = {
+export const Isic4610Receipt = {
   type: 'object',
-  apiName: 'PrincipalDiligence',
+  apiName: 'Isic4610Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PrincipalDiligence',
+    rid: 'ri.Isic4610Receipt',
   },
-} satisfies PrincipalDiligence & { internalDoNotUseMetadata: { rid: string } } as PrincipalDiligence;
+} satisfies Isic4610Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4610Receipt;
